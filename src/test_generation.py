@@ -27,7 +27,9 @@ if __name__ == "__main__":
 		print(f"Question : {question}")
 		print("-" * 60)
 
-		rag_response, documents, metadatas = rag_object.ask_rag(question)
+		rag_response, documents, metadatas, sous_questions = rag_object.ask_rag(question)
+		if len(sous_questions) > 1:
+			print(f"(Decomposee en : {sous_questions})")
 		print(rag_response)
 		print(f"\n(Sources recuperees : {[m['num'] for m in metadatas]})")
 		print()
